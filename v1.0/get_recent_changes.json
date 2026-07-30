@@ -1,8 +1,8 @@
 {
   "openapi": "3.0.1",
   "info": {
-    "title": "Zoho Work Drive Documentation",
-    "description": "Work Drive API",
+    "title": "Zoho WorkDrive Documentation",
+    "description": "WorkDrive API",
     "license": {
       "name": "Apache 2.0"
     },
@@ -250,6 +250,9 @@
           "action": {
             "type": "string"
           },
+          "description": {
+            "type": "string"
+          },
           "resourceGroup": {
             "type": "string"
           },
@@ -261,9 +264,6 @@
           },
           "isDeleted": {
             "type": "boolean"
-          },
-          "description": {
-            "type": "string"
           }
         }
       },

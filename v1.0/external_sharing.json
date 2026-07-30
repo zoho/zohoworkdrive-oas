@@ -1,8 +1,8 @@
 {
   "openapi": "3.0.1",
   "info": {
-    "title": "Zoho Work Drive Documentation",
-    "description": "Work Drive API",
+    "title": "Zoho WorkDrive Documentation",
+    "description": "WorkDrive API",
     "license": {
       "name": "Apache 2.0"
     },
@@ -687,6 +687,9 @@
           "gridViewSize": {
             "type": "integer",
             "format": "int32"
+          },
+          "groupFolders": {
+            "type": "boolean"
           }
         }
       },
@@ -1193,17 +1196,17 @@
           "type": {
             "type": "string"
           },
+          "modifiedBy": {
+            "type": "string"
+          },
+          "createdBy": {
+            "type": "string"
+          },
           "linkType": {
             "type": "string"
           },
           "isExpired": {
             "type": "boolean"
-          },
-          "createdBy": {
-            "type": "string"
-          },
-          "modifiedBy": {
-            "type": "string"
           }
         }
       },

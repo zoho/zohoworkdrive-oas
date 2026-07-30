@@ -1,8 +1,8 @@
 {
   "openapi": "3.0.1",
   "info": {
-    "title": "Zoho Work Drive Documentation",
-    "description": "Work Drive API",
+    "title": "Zoho WorkDrive Documentation",
+    "description": "WorkDrive API",
     "license": {
       "name": "Apache 2.0"
     },
@@ -479,7 +479,7 @@
         "security": [
           {
             "iam-oauth2-schema": [
-              "WorkDrive.files.READ"
+              "WorkDrive.files.CREATE"
             ]
           }
         ]
@@ -1332,6 +1332,96 @@
                 "examples": {
                   "F000": {
                     "summary": "General exception",
+                    "description": "F000"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "iam-oauth2-schema": [
+              "WorkDrive.files.READ"
+            ]
+          }
+        ]
+      }
+    },
+    "/api/v1/files/{resource_id}/filequery": {
+      "get": {
+        "tags": [
+          "Files/Folders"
+        ],
+        "summary": "Get File Query",
+        "description": "Query uploaded file content with Zia and get contextual answers from the file data. On the first request for a file, Zia starts indexing before answers can be generated. Indexing time depends on file size and content. Track progress using status in the API response: 1 = Indexing completed and answers are ready, 2 = Indexing in progress, >=3 = Indexing failed due to an error.",
+        "operationId": "File_Query",
+        "parameters": [
+          {
+            "name": "resource_id",
+            "in": "path",
+            "description": "The unique identifier of the file you want to query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filter[orgId]",
+            "in": "query",
+            "description": "The unique identifier of your organization or team. This ensures the request is executed within the correct WorkDrive account context.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "{team_id}"
+          },
+          {
+            "name": "filter[question]",
+            "in": "query",
+            "description": "The query or prompt to run on the file content, for example key points in this file. If omitted, only query status is returned and no answer is generated.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "{file_related_question}"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/FileQueryAPI"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "R008": {
+                    "summary": "Unauthorized access",
+                    "description": "R008"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/vnd.api+json": {
+                "examples": {
+                  "I026": {
+                    "summary": "Invalid resource type",
+                    "description": "I026"
+                  },
+                  "F000": {
+                    "summary": "General Exception",
                     "description": "F000"
                   }
                 }
@@ -2682,7 +2772,7 @@
         ],
         "summary": "Update Files Folders",
         "description": "Supports Move Multiple Files/Folders to Trash, Mark Multiple Files/Folders as Favorites, Move Multiple Files/Folders, Remove Multiple Files/Folders from Favorites, Restore Multiple Files/Folders and Permanent Delete Multiple Files/Folders",
-        "operationId": "Update_Mutliple_files_folders",
+        "operationId": "Update_Multiple_files_folders",
         "requestBody": {
           "content": {
             "application/vnd.api+json": {
@@ -3453,7 +3543,7 @@
         ],
         "summary": "Copy Files Folders",
         "description": "Supports Copy Multiple Files/Folders and Copy File/Folder",
-        "operationId": "Copy_Mutliple_files_folders",
+        "operationId": "Copy_Multiple_files_folders",
         "parameters": [
           {
             "name": "resource_id",
@@ -5418,10 +5508,10 @@
           "shareToMemberTypeStr": {
             "type": "string"
           },
-          "avatarUrl": {
+          "sharedToEntity": {
             "type": "string"
           },
-          "sharedToEntity": {
+          "avatarUrl": {
             "type": "string"
           }
         }
@@ -5508,14 +5598,14 @@
       "ServletConfig": {
         "type": "object",
         "properties": {
-          "servletName": {
-            "type": "string"
-          },
           "initParameterNames": {
             "$ref": "#/components/schemas/EnumerationString"
           },
           "servletContext": {
             "$ref": "#/components/schemas/ServletContext"
+          },
+          "servletName": {
+            "type": "string"
           }
         }
       },
@@ -5809,13 +5899,13 @@
           "zuid": {
             "type": "string"
           },
-          "avatarUrl": {
-            "type": "string"
-          },
           "assignedToUsername": {
             "type": "string"
           },
           "assignedTo": {
+            "type": "string"
+          },
+          "avatarUrl": {
             "type": "string"
           }
         }
@@ -5949,14 +6039,14 @@
           "videoMetadata": {
             "$ref": "#/components/schemas/VideoMetadata"
           },
+          "created_using_app": {
+            "type": "string"
+          },
           "indexMap": {
             "type": "object",
             "additionalProperties": {
               "type": "string"
             }
-          },
-          "created_using_app": {
-            "type": "string"
           }
         }
       },
@@ -6214,9 +6304,6 @@
           "view_pref": {
             "$ref": "#/components/schemas/ViewPreferenceInfo"
           },
-          "files_view_pref": {
-            "$ref": "#/components/schemas/ViewPreferenceInfo"
-          },
           "libInfo": {
             "$ref": "#/components/schemas/ParentId"
           },
@@ -6400,6 +6487,12 @@
           "saveastemplate": {
             "$ref": "#/components/schemas/Resources"
           },
+          "additionalinfo": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdditionalInfo"
+            }
+          },
           "dlppolicy": {
             "type": "array",
             "items": {
@@ -6451,6 +6544,18 @@
           "libraryId": {
             "type": "string"
           },
+          "permalink": {
+            "type": "string"
+          },
+          "capabilities": {
+            "$ref": "#/components/schemas/Capabilities"
+          },
+          "downloadUrl": {
+            "type": "string"
+          },
+          "createdBy": {
+            "type": "string"
+          },
           "iconClass": {
             "type": "string"
           },
@@ -6470,6 +6575,9 @@
           "locked_by_zuid": {
             "type": "string"
           },
+          "creatorAvatarUrl": {
+            "type": "string"
+          },
           "pdfEditorConversionUrl": {
             "type": "string"
           },
@@ -6479,23 +6587,11 @@
           "mdEditorOpenUrl": {
             "type": "string"
           },
-          "creatorAvatarUrl": {
+          "nonNativeEditorOpenUrl": {
             "type": "string"
           },
           "isEmailInUpload": {
             "type": "boolean"
-          },
-          "downloadUrl": {
-            "type": "string"
-          },
-          "capabilities": {
-            "$ref": "#/components/schemas/Capabilities"
-          },
-          "createdBy": {
-            "type": "string"
-          },
-          "permalink": {
-            "type": "string"
           },
           "created_time_in_millisecond": {
             "type": "integer",
@@ -6543,21 +6639,6 @@
           "name": {
             "type": "string"
           },
-          "annotations": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Annotation"
-            }
-          },
-          "declaredAnnotations": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Annotation"
-            }
-          },
-          "sealed": {
-            "type": "boolean"
-          },
           "specificationTitle": {
             "type": "string"
           },
@@ -6575,26 +6656,6 @@
           },
           "implementationVendor": {
             "type": "string"
-          }
-        }
-      },
-      "ModuleLayer": {
-        "type": "object"
-      },
-      "Module": {
-        "type": "object",
-        "properties": {
-          "layer": {
-            "$ref": "#/components/schemas/ModuleLayer"
-          },
-          "name": {
-            "type": "string"
-          },
-          "descriptor": {
-            "$ref": "#/components/schemas/ModuleDescriptor"
-          },
-          "classLoader": {
-            "$ref": "#/components/schemas/ClassLoader"
           },
           "annotations": {
             "type": "array",
@@ -6608,8 +6669,40 @@
               "$ref": "#/components/schemas/Annotation"
             }
           },
+          "sealed": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ModuleLayer": {
+        "type": "object"
+      },
+      "Module": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "classLoader": {
+            "$ref": "#/components/schemas/ClassLoader"
+          },
+          "descriptor": {
+            "$ref": "#/components/schemas/ModuleDescriptor"
+          },
           "named": {
             "type": "boolean"
+          },
+          "annotations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Annotation"
+            }
+          },
+          "declaredAnnotations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Annotation"
+            }
           },
           "packages": {
             "uniqueItems": true,
@@ -6617,6 +6710,9 @@
             "items": {
               "type": "string"
             }
+          },
+          "layer": {
+            "$ref": "#/components/schemas/ModuleLayer"
           }
         }
       },
@@ -6749,17 +6845,17 @@
           "type": {
             "type": "string"
           },
+          "modifiedBy": {
+            "type": "string"
+          },
+          "createdBy": {
+            "type": "string"
+          },
           "linkType": {
             "type": "string"
           },
           "isExpired": {
             "type": "boolean"
-          },
-          "createdBy": {
-            "type": "string"
-          },
-          "modifiedBy": {
-            "type": "string"
           }
         }
       },
@@ -6823,23 +6919,26 @@
           }
         }
       },
+      "FileQueryAPI": {
+        "type": "object"
+      },
       "FileUploadStatus": {
         "type": "object",
         "properties": {
+          "initParameterNames": {
+            "$ref": "#/components/schemas/EnumerationString"
+          },
           "servletConfig": {
             "$ref": "#/components/schemas/ServletConfig"
           },
           "servletInfo": {
             "type": "string"
           },
-          "servletName": {
-            "type": "string"
-          },
-          "initParameterNames": {
-            "$ref": "#/components/schemas/EnumerationString"
-          },
           "servletContext": {
             "$ref": "#/components/schemas/ServletContext"
+          },
+          "servletName": {
+            "type": "string"
           }
         }
       },
@@ -7025,14 +7124,14 @@
           "videoMetadata": {
             "$ref": "#/components/schemas/VideoMetadata"
           },
+          "created_using_app": {
+            "type": "string"
+          },
           "indexMap": {
             "type": "object",
             "additionalProperties": {
               "type": "string"
             }
-          },
-          "created_using_app": {
-            "type": "string"
           }
         }
       },
@@ -7058,11 +7157,11 @@
             "type": "integer",
             "format": "int32"
           },
-          "className": {
-            "type": "string"
-          },
           "nativeMethod": {
             "type": "boolean"
+          },
+          "className": {
+            "type": "string"
           }
         }
       },
@@ -7195,14 +7294,14 @@
           "videoMetadata": {
             "$ref": "#/components/schemas/VideoMetadata"
           },
+          "created_using_app": {
+            "type": "string"
+          },
           "indexMap": {
             "type": "object",
             "additionalProperties": {
               "type": "string"
             }
-          },
-          "created_using_app": {
-            "type": "string"
           }
         }
       },
@@ -7248,88 +7347,6 @@
           "dataTemplateType": {
             "type": "integer",
             "format": "int32"
-          }
-        }
-      },
-      "Events": {
-        "type": "object",
-        "properties": {
-          "cursorLink": {
-            "$ref": "#/components/schemas/CursorLink"
-          },
-          "event_id": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "actionType": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "event_by": {
-            "type": "string"
-          },
-          "resource_id": {
-            "type": "string"
-          },
-          "resource_type": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "resource_name": {
-            "type": "string"
-          },
-          "time": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "eventInfo": {
-            "type": "string"
-          },
-          "library_name": {
-            "type": "string"
-          },
-          "parent_id": {
-            "type": "string"
-          },
-          "from_parent_id": {
-            "type": "string"
-          },
-          "parent_resource_name": {
-            "type": "string"
-          },
-          "parent_resource_type": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "iconClass": {
-            "type": "string"
-          },
-          "actionId": {
-            "type": "string"
-          },
-          "opened_time": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "event_time": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "auditinfo": {
-            "type": "string"
-          },
-          "isSupportAccessed": {
-            "type": "boolean"
-          },
-          "isActionPerformedByAdmin": {
-            "type": "boolean"
-          },
-          "action_status": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "timeI18": {
-            "type": "string"
           }
         }
       },
@@ -7462,13 +7479,95 @@
           "videoMetadata": {
             "$ref": "#/components/schemas/VideoMetadata"
           },
+          "created_using_app": {
+            "type": "string"
+          },
           "indexMap": {
             "type": "object",
             "additionalProperties": {
               "type": "string"
             }
+          }
+        }
+      },
+      "Events": {
+        "type": "object",
+        "properties": {
+          "cursorLink": {
+            "$ref": "#/components/schemas/CursorLink"
           },
-          "created_using_app": {
+          "event_id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "actionType": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "event_by": {
+            "type": "string"
+          },
+          "resource_id": {
+            "type": "string"
+          },
+          "resource_type": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "resource_name": {
+            "type": "string"
+          },
+          "time": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "eventInfo": {
+            "type": "string"
+          },
+          "library_name": {
+            "type": "string"
+          },
+          "parent_id": {
+            "type": "string"
+          },
+          "from_parent_id": {
+            "type": "string"
+          },
+          "parent_resource_name": {
+            "type": "string"
+          },
+          "parent_resource_type": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "iconClass": {
+            "type": "string"
+          },
+          "actionId": {
+            "type": "string"
+          },
+          "opened_time": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "event_time": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "auditinfo": {
+            "type": "string"
+          },
+          "isSupportAccessed": {
+            "type": "boolean"
+          },
+          "isActionPerformedByAdmin": {
+            "type": "boolean"
+          },
+          "action_status": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "timeI18": {
             "type": "string"
           }
         }
@@ -7496,20 +7595,20 @@
       "ZipProgressStatus": {
         "type": "object",
         "properties": {
+          "initParameterNames": {
+            "$ref": "#/components/schemas/EnumerationString"
+          },
           "servletConfig": {
             "$ref": "#/components/schemas/ServletConfig"
           },
           "servletInfo": {
             "type": "string"
           },
-          "servletName": {
-            "type": "string"
-          },
-          "initParameterNames": {
-            "$ref": "#/components/schemas/EnumerationString"
-          },
           "servletContext": {
             "$ref": "#/components/schemas/ServletContext"
+          },
+          "servletName": {
+            "type": "string"
           }
         }
       },
@@ -7524,12 +7623,6 @@
       "SessionCookieConfig": {
         "type": "object",
         "properties": {
-          "name": {
-            "type": "string"
-          },
-          "path": {
-            "type": "string"
-          },
           "comment": {
             "type": "string"
           },
@@ -7539,6 +7632,12 @@
           "maxAge": {
             "type": "integer",
             "format": "int32"
+          },
+          "name": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
           },
           "httpOnly": {
             "type": "boolean"
@@ -8178,14 +8277,14 @@
           "videoMetadata": {
             "$ref": "#/components/schemas/VideoMetadata"
           },
+          "created_using_app": {
+            "type": "string"
+          },
           "indexMap": {
             "type": "object",
             "additionalProperties": {
               "type": "string"
             }
-          },
-          "created_using_app": {
-            "type": "string"
           }
         }
       },
@@ -8227,20 +8326,20 @@
       "CreateZipServlet": {
         "type": "object",
         "properties": {
+          "initParameterNames": {
+            "$ref": "#/components/schemas/EnumerationString"
+          },
           "servletConfig": {
             "$ref": "#/components/schemas/ServletConfig"
           },
           "servletInfo": {
             "type": "string"
           },
-          "servletName": {
-            "type": "string"
-          },
-          "initParameterNames": {
-            "$ref": "#/components/schemas/EnumerationString"
-          },
           "servletContext": {
             "$ref": "#/components/schemas/ServletContext"
+          },
+          "servletName": {
+            "type": "string"
           }
         }
       },
@@ -8418,12 +8517,6 @@
             "type": "integer",
             "format": "int32"
           },
-          "downloadAuthorized": {
-            "type": "boolean"
-          },
-          "thumbnailAuthorized": {
-            "type": "boolean"
-          },
           "videoPreviewAuthorized": {
             "type": "boolean"
           },
@@ -8431,6 +8524,12 @@
             "type": "boolean"
           },
           "devFilePreviewAuthorized": {
+            "type": "boolean"
+          },
+          "thumbnailAuthorized": {
+            "type": "boolean"
+          },
+          "downloadAuthorized": {
             "type": "boolean"
           }
         }
@@ -8522,17 +8621,17 @@
           "previewzip": {
             "$ref": "#/components/schemas/PreviewZip"
           },
-          "minorVersion": {
-            "type": "boolean"
-          },
-          "hiddenVersion": {
-            "type": "boolean"
+          "capabilities": {
+            "$ref": "#/components/schemas/VersionCapability"
           },
           "sizeInBytes": {
             "type": "string"
           },
-          "capabilities": {
-            "$ref": "#/components/schemas/VersionCapability"
+          "hiddenVersion": {
+            "type": "boolean"
+          },
+          "minorVersion": {
+            "type": "boolean"
           },
           "created_by": {
             "type": "string",
@@ -8713,6 +8812,9 @@
           "isSharedViaWorkflow": {
             "type": "boolean"
           },
+          "permalink": {
+            "type": "string"
+          },
           "isExpired": {
             "type": "boolean"
           },
@@ -8722,9 +8824,6 @@
           },
           "orgInvitedUser": {
             "type": "boolean"
-          },
-          "permalink": {
-            "type": "string"
           },
           "allow_for_suggestion": {
             "type": "boolean"
@@ -8864,14 +8963,14 @@
           "videoMetadata": {
             "$ref": "#/components/schemas/VideoMetadata"
           },
+          "created_using_app": {
+            "type": "string"
+          },
           "indexMap": {
             "type": "object",
             "additionalProperties": {
               "type": "string"
             }
-          },
-          "created_using_app": {
-            "type": "string"
           }
         }
       },
@@ -8903,16 +9002,16 @@
       "JspConfigDescriptor": {
         "type": "object",
         "properties": {
-          "jspPropertyGroups": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/JspPropertyGroupDescriptor"
-            }
-          },
           "taglibs": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/TaglibDescriptor"
+            }
+          },
+          "jspPropertyGroups": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/JspPropertyGroupDescriptor"
             }
           }
         }
@@ -8920,20 +9019,20 @@
       "BatchDownloadServlet": {
         "type": "object",
         "properties": {
+          "initParameterNames": {
+            "$ref": "#/components/schemas/EnumerationString"
+          },
           "servletConfig": {
             "$ref": "#/components/schemas/ServletConfig"
           },
           "servletInfo": {
             "type": "string"
           },
-          "servletName": {
-            "type": "string"
-          },
-          "initParameterNames": {
-            "$ref": "#/components/schemas/EnumerationString"
-          },
           "servletContext": {
             "$ref": "#/components/schemas/ServletContext"
+          },
+          "servletName": {
+            "type": "string"
           }
         }
       },
@@ -9121,14 +9220,14 @@
           "videoMetadata": {
             "$ref": "#/components/schemas/VideoMetadata"
           },
+          "created_using_app": {
+            "type": "string"
+          },
           "indexMap": {
             "type": "object",
             "additionalProperties": {
               "type": "string"
             }
-          },
-          "created_using_app": {
-            "type": "string"
           }
         }
       },
@@ -9308,6 +9407,12 @@
       "AdditionalInfo": {
         "type": "object",
         "properties": {
+          "additionalInfoId": {
+            "type": "string"
+          },
+          "additionalInfoValue": {
+            "type": "string"
+          },
           "metadata_type": {
             "type": "string"
           },
@@ -9337,6 +9442,9 @@
           "gridViewSize": {
             "type": "integer",
             "format": "int32"
+          },
+          "groupFolders": {
+            "type": "boolean"
           }
         }
       },
@@ -9606,14 +9714,14 @@
               "$ref": "#/components/schemas/CollectCustomFieldDetails"
             }
           },
-          "avatarUrl": {
-            "type": "string"
+          "capabilities": {
+            "$ref": "#/components/schemas/Capabilities"
           },
           "userStatusChangedTime": {
             "type": "string"
           },
-          "capabilities": {
-            "$ref": "#/components/schemas/Capabilities"
+          "avatarUrl": {
+            "type": "string"
           },
           "task_id": {
             "type": "string"
@@ -10209,14 +10317,14 @@
           "videoMetadata": {
             "$ref": "#/components/schemas/VideoMetadata"
           },
+          "created_using_app": {
+            "type": "string"
+          },
           "indexMap": {
             "type": "object",
             "additionalProperties": {
               "type": "string"
             }
-          },
-          "created_using_app": {
-            "type": "string"
           }
         }
       },
@@ -10291,11 +10399,11 @@
           "sizeUsedByTeamFolders": {
             "type": "string"
           },
-          "storage_used_by_workdrive_inBytes": {
+          "storage_used_by_app_inBytes": {
             "type": "integer",
             "format": "int64"
           },
-          "storage_used_by_app_inBytes": {
+          "storage_used_by_workdrive_inBytes": {
             "type": "integer",
             "format": "int64"
           }
@@ -10381,7 +10489,12 @@
         }
       },
       "StringBuilder": {
-        "type": "object"
+        "type": "object",
+        "properties": {
+          "empty": {
+            "type": "boolean"
+          }
+        }
       },
       "DlpRules": {
         "type": "object",
@@ -10583,26 +10696,17 @@
           "buffer": {
             "type": "string"
           },
-          "deferredSyntaxAllowedAsLiteral": {
+          "isXml": {
             "type": "string"
           },
-          "trimDirectiveWhitespaces": {
-            "type": "string"
-          },
-          "errorOnUndeclaredNamespace": {
+          "elIgnored": {
             "type": "string"
           },
           "pageEncoding": {
             "type": "string"
           },
-          "defaultContentType": {
+          "scriptingInvalid": {
             "type": "string"
-          },
-          "includeCodas": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
           },
           "includePreludes": {
             "type": "array",
@@ -10610,10 +10714,13 @@
               "type": "string"
             }
           },
-          "scriptingInvalid": {
-            "type": "string"
+          "includeCodas": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           },
-          "elIgnored": {
+          "defaultContentType": {
             "type": "string"
           },
           "urlPatterns": {
@@ -10622,7 +10729,13 @@
               "type": "string"
             }
           },
-          "isXml": {
+          "errorOnUndeclaredNamespace": {
+            "type": "string"
+          },
+          "deferredSyntaxAllowedAsLiteral": {
+            "type": "string"
+          },
+          "trimDirectiveWhitespaces": {
             "type": "string"
           }
         }
@@ -10729,9 +10842,6 @@
       "ServletContext": {
         "type": "object",
         "properties": {
-          "classLoader": {
-            "$ref": "#/components/schemas/ClassLoader"
-          },
           "majorVersion": {
             "type": "integer",
             "format": "int32"
@@ -10740,35 +10850,8 @@
             "type": "integer",
             "format": "int32"
           },
-          "requestCharacterEncoding": {
-            "type": "string"
-          },
-          "responseCharacterEncoding": {
-            "type": "string"
-          },
-          "defaultSessionTrackingModes": {
-            "uniqueItems": true,
-            "type": "array",
-            "items": {
-              "type": "string",
-              "enum": [
-                "COOKIE",
-                "URL",
-                "SSL"
-              ]
-            }
-          },
-          "effectiveSessionTrackingModes": {
-            "uniqueItems": true,
-            "type": "array",
-            "items": {
-              "type": "string",
-              "enum": [
-                "COOKIE",
-                "URL",
-                "SSL"
-              ]
-            }
+          "classLoader": {
+            "$ref": "#/components/schemas/ClassLoader"
           },
           "servlets": {
             "$ref": "#/components/schemas/EnumerationServlet"
@@ -10797,6 +10880,12 @@
           "virtualServerName": {
             "type": "string"
           },
+          "contextPath": {
+            "type": "string"
+          },
+          "attributeNames": {
+            "$ref": "#/components/schemas/EnumerationString"
+          },
           "servletNames": {
             "$ref": "#/components/schemas/EnumerationString"
           },
@@ -10818,10 +10907,34 @@
           "serverInfo": {
             "type": "string"
           },
-          "attributeNames": {
-            "$ref": "#/components/schemas/EnumerationString"
+          "defaultSessionTrackingModes": {
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "COOKIE",
+                "URL",
+                "SSL"
+              ]
+            }
           },
-          "contextPath": {
+          "effectiveSessionTrackingModes": {
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "COOKIE",
+                "URL",
+                "SSL"
+              ]
+            }
+          },
+          "requestCharacterEncoding": {
+            "type": "string"
+          },
+          "responseCharacterEncoding": {
             "type": "string"
           }
         }
@@ -10829,17 +10942,17 @@
       "ClassLoader": {
         "type": "object",
         "properties": {
-          "parent": {
-            "$ref": "#/components/schemas/ClassLoader"
-          },
           "name": {
             "type": "string"
           },
-          "unnamedModule": {
-            "$ref": "#/components/schemas/Module"
-          },
           "registeredAsParallelCapable": {
             "type": "boolean"
+          },
+          "parent": {
+            "$ref": "#/components/schemas/ClassLoader"
+          },
+          "unnamedModule": {
+            "$ref": "#/components/schemas/Module"
           },
           "definedPackages": {
             "type": "array",
@@ -11010,20 +11123,20 @@
       "UploadAPIServlet": {
         "type": "object",
         "properties": {
+          "initParameterNames": {
+            "$ref": "#/components/schemas/EnumerationString"
+          },
           "servletConfig": {
             "$ref": "#/components/schemas/ServletConfig"
           },
           "servletInfo": {
             "type": "string"
           },
-          "servletName": {
-            "type": "string"
-          },
-          "initParameterNames": {
-            "$ref": "#/components/schemas/EnumerationString"
-          },
           "servletContext": {
             "$ref": "#/components/schemas/ServletContext"
+          },
+          "servletName": {
+            "type": "string"
           }
         }
       },
@@ -11356,10 +11469,10 @@
             "type": "integer",
             "format": "int32"
           },
-          "userAvatarUrl": {
+          "userName": {
             "type": "string"
           },
-          "userName": {
+          "userAvatarUrl": {
             "type": "string"
           },
           "id": {

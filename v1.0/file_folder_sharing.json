@@ -1,8 +1,8 @@
 {
   "openapi": "3.0.1",
   "info": {
-    "title": "Zoho Work Drive Documentation",
-    "description": "Work Drive API",
+    "title": "Zoho WorkDrive Documentation",
+    "description": "WorkDrive API",
     "license": {
       "name": "Apache 2.0"
     },
@@ -1054,6 +1054,9 @@
           "isSharedViaWorkflow": {
             "type": "boolean"
           },
+          "permalink": {
+            "type": "string"
+          },
           "isExpired": {
             "type": "boolean"
           },
@@ -1063,9 +1066,6 @@
           },
           "orgInvitedUser": {
             "type": "boolean"
-          },
-          "permalink": {
-            "type": "string"
           },
           "allow_for_suggestion": {
             "type": "boolean"

@@ -1,8 +1,8 @@
 {
   "openapi": "3.0.1",
   "info": {
-    "title": "Zoho Work Drive Documentation",
-    "description": "Work Drive API",
+    "title": "Zoho WorkDrive Documentation",
+    "description": "WorkDrive API",
     "license": {
       "name": "Apache 2.0"
     },
@@ -611,54 +611,54 @@
       "UDServerHandler": {
         "type": "object",
         "properties": {
+          "initParameterNames": {
+            "$ref": "#/components/schemas/EnumerationString"
+          },
           "servletConfig": {
             "$ref": "#/components/schemas/ServletConfig"
           },
           "servletInfo": {
             "type": "string"
           },
-          "servletName": {
-            "type": "string"
-          },
-          "initParameterNames": {
-            "$ref": "#/components/schemas/EnumerationString"
-          },
           "servletContext": {
             "$ref": "#/components/schemas/ServletContext"
+          },
+          "servletName": {
+            "type": "string"
           }
         }
       },
       "ServletConfig": {
         "type": "object",
         "properties": {
-          "servletName": {
-            "type": "string"
-          },
           "initParameterNames": {
             "$ref": "#/components/schemas/EnumerationString"
           },
           "servletContext": {
             "$ref": "#/components/schemas/ServletContext"
+          },
+          "servletName": {
+            "type": "string"
           }
         }
       },
       "UploadSession": {
         "type": "object",
         "properties": {
+          "initParameterNames": {
+            "$ref": "#/components/schemas/EnumerationString"
+          },
           "servletConfig": {
             "$ref": "#/components/schemas/ServletConfig"
           },
           "servletInfo": {
             "type": "string"
           },
-          "servletName": {
-            "type": "string"
-          },
-          "initParameterNames": {
-            "$ref": "#/components/schemas/EnumerationString"
-          },
           "servletContext": {
             "$ref": "#/components/schemas/ServletContext"
+          },
+          "servletName": {
+            "type": "string"
           }
         }
       },
@@ -671,26 +671,17 @@
           "buffer": {
             "type": "string"
           },
-          "deferredSyntaxAllowedAsLiteral": {
+          "isXml": {
             "type": "string"
           },
-          "trimDirectiveWhitespaces": {
-            "type": "string"
-          },
-          "errorOnUndeclaredNamespace": {
+          "elIgnored": {
             "type": "string"
           },
           "pageEncoding": {
             "type": "string"
           },
-          "defaultContentType": {
+          "scriptingInvalid": {
             "type": "string"
-          },
-          "includeCodas": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
           },
           "includePreludes": {
             "type": "array",
@@ -698,10 +689,13 @@
               "type": "string"
             }
           },
-          "scriptingInvalid": {
-            "type": "string"
+          "includeCodas": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           },
-          "elIgnored": {
+          "defaultContentType": {
             "type": "string"
           },
           "urlPatterns": {
@@ -710,7 +704,13 @@
               "type": "string"
             }
           },
-          "isXml": {
+          "errorOnUndeclaredNamespace": {
+            "type": "string"
+          },
+          "deferredSyntaxAllowedAsLiteral": {
+            "type": "string"
+          },
+          "trimDirectiveWhitespaces": {
             "type": "string"
           }
         }
@@ -766,9 +766,6 @@
       "ServletContext": {
         "type": "object",
         "properties": {
-          "classLoader": {
-            "$ref": "#/components/schemas/ClassLoader"
-          },
           "majorVersion": {
             "type": "integer",
             "format": "int32"
@@ -777,35 +774,8 @@
             "type": "integer",
             "format": "int32"
           },
-          "requestCharacterEncoding": {
-            "type": "string"
-          },
-          "responseCharacterEncoding": {
-            "type": "string"
-          },
-          "defaultSessionTrackingModes": {
-            "uniqueItems": true,
-            "type": "array",
-            "items": {
-              "type": "string",
-              "enum": [
-                "COOKIE",
-                "URL",
-                "SSL"
-              ]
-            }
-          },
-          "effectiveSessionTrackingModes": {
-            "uniqueItems": true,
-            "type": "array",
-            "items": {
-              "type": "string",
-              "enum": [
-                "COOKIE",
-                "URL",
-                "SSL"
-              ]
-            }
+          "classLoader": {
+            "$ref": "#/components/schemas/ClassLoader"
           },
           "servlets": {
             "$ref": "#/components/schemas/EnumerationServlet"
@@ -834,6 +804,12 @@
           "virtualServerName": {
             "type": "string"
           },
+          "contextPath": {
+            "type": "string"
+          },
+          "attributeNames": {
+            "$ref": "#/components/schemas/EnumerationString"
+          },
           "servletNames": {
             "$ref": "#/components/schemas/EnumerationString"
           },
@@ -855,10 +831,34 @@
           "serverInfo": {
             "type": "string"
           },
-          "attributeNames": {
-            "$ref": "#/components/schemas/EnumerationString"
+          "defaultSessionTrackingModes": {
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "COOKIE",
+                "URL",
+                "SSL"
+              ]
+            }
           },
-          "contextPath": {
+          "effectiveSessionTrackingModes": {
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "COOKIE",
+                "URL",
+                "SSL"
+              ]
+            }
+          },
+          "requestCharacterEncoding": {
+            "type": "string"
+          },
+          "responseCharacterEncoding": {
             "type": "string"
           }
         }
@@ -866,17 +866,17 @@
       "ClassLoader": {
         "type": "object",
         "properties": {
-          "parent": {
-            "$ref": "#/components/schemas/ClassLoader"
-          },
           "name": {
             "type": "string"
           },
-          "unnamedModule": {
-            "$ref": "#/components/schemas/Module"
-          },
           "registeredAsParallelCapable": {
             "type": "boolean"
+          },
+          "parent": {
+            "$ref": "#/components/schemas/ClassLoader"
+          },
+          "unnamedModule": {
+            "$ref": "#/components/schemas/Module"
           },
           "definedPackages": {
             "type": "array",
@@ -889,12 +889,6 @@
       "SessionCookieConfig": {
         "type": "object",
         "properties": {
-          "name": {
-            "type": "string"
-          },
-          "path": {
-            "type": "string"
-          },
           "comment": {
             "type": "string"
           },
@@ -904,6 +898,12 @@
           "maxAge": {
             "type": "integer",
             "format": "int32"
+          },
+          "name": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
           },
           "httpOnly": {
             "type": "boolean"
@@ -916,16 +916,16 @@
       "JspConfigDescriptor": {
         "type": "object",
         "properties": {
-          "jspPropertyGroups": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/JspPropertyGroupDescriptor"
-            }
-          },
           "taglibs": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/TaglibDescriptor"
+            }
+          },
+          "jspPropertyGroups": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/JspPropertyGroupDescriptor"
             }
           }
         }
@@ -935,21 +935,6 @@
         "properties": {
           "name": {
             "type": "string"
-          },
-          "annotations": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Annotation"
-            }
-          },
-          "declaredAnnotations": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Annotation"
-            }
-          },
-          "sealed": {
-            "type": "boolean"
           },
           "specificationTitle": {
             "type": "string"
@@ -968,29 +953,6 @@
           },
           "implementationVendor": {
             "type": "string"
-          }
-        }
-      },
-      "ModuleLayer": {
-        "type": "object"
-      },
-      "EnumerationString": {
-        "type": "object"
-      },
-      "Module": {
-        "type": "object",
-        "properties": {
-          "layer": {
-            "$ref": "#/components/schemas/ModuleLayer"
-          },
-          "name": {
-            "type": "string"
-          },
-          "descriptor": {
-            "$ref": "#/components/schemas/ModuleDescriptor"
-          },
-          "classLoader": {
-            "$ref": "#/components/schemas/ClassLoader"
           },
           "annotations": {
             "type": "array",
@@ -1004,8 +966,43 @@
               "$ref": "#/components/schemas/Annotation"
             }
           },
+          "sealed": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ModuleLayer": {
+        "type": "object"
+      },
+      "EnumerationString": {
+        "type": "object"
+      },
+      "Module": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "classLoader": {
+            "$ref": "#/components/schemas/ClassLoader"
+          },
+          "descriptor": {
+            "$ref": "#/components/schemas/ModuleDescriptor"
+          },
           "named": {
             "type": "boolean"
+          },
+          "annotations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Annotation"
+            }
+          },
+          "declaredAnnotations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Annotation"
+            }
           },
           "packages": {
             "uniqueItems": true,
@@ -1013,6 +1010,9 @@
             "items": {
               "type": "string"
             }
+          },
+          "layer": {
+            "$ref": "#/components/schemas/ModuleLayer"
           }
         }
       },

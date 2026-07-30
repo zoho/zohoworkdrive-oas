@@ -1,8 +1,8 @@
 {
   "openapi": "3.0.1",
   "info": {
-    "title": "Zoho Work Drive Documentation",
-    "description": "Work Drive API",
+    "title": "Zoho WorkDrive Documentation",
+    "description": "WorkDrive API",
     "license": {
       "name": "Apache 2.0"
     },
@@ -1230,7 +1230,7 @@
           {
             "name": "sort",
             "in": "query",
-            "description": "Supported sort fields: name, kind, shared_time, last_modified, created_time. Prefix '-' for descending order. Example: sort=-name.",
+            "description": "Supported sort fields: name, kind, shared_time, last_modified, created_time, size, extension, type. Prefix '-' for descending order. Example: sort=-name.",
             "schema": {
               "type": "string",
               "example": "-name",
@@ -1240,11 +1240,17 @@
                 "shared_time",
                 "last_modified",
                 "created_time",
+                "size",
+                "extension",
+                "type",
                 "-name",
                 "-kind",
                 "-shared_time",
                 "-last_modified",
-                "-created_time"
+                "-created_time",
+                "-size",
+                "-extension",
+                "-type"
               ]
             }
           }
@@ -1706,7 +1712,7 @@
           "Team Folder"
         ],
         "summary": "Update Team Folder",
-        "description": "Supports Pin Team Folder, Change Team Folder Description, Change Team Folder Name and Unpin Team Folder",
+        "description": "Supports Pin Team Folder, UnArchive Team Folder, Change Team Folder Description, Change Team Folder Name, Archive Team Folder and Unpin Team Folder",
         "operationId": "Update_Team_Folder",
         "parameters": [
           {
@@ -1759,6 +1765,45 @@
                         "type": "teamfolders",
                         "attributes": {
                           "is_pinned": true
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "data": {
+                        "title": "UnArchive Team Folder",
+                        "required": [
+                          "type"
+                        ],
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "description": "The JSON:API resource type. Always \"teamfolders\".",
+                            "enum": [
+                              "teamfolders"
+                            ]
+                          },
+                          "attributes": {
+                            "type": "object",
+                            "properties": {
+                              "status": {
+                                "type": "integer",
+                                "description": "Allowed status value: 1 ? Indicates that the teamfolder is in active.",
+                                "example": "1"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "example": {
+                      "data": {
+                        "type": "teamfolders",
+                        "attributes": {
+                          "status": "1"
                         }
                       }
                     }
@@ -1851,6 +1896,45 @@
                         "id": "ly9zm0170fb40015f4e2297a144e2b68cfa68",
                         "attributes": {
                           "name": "Marketing Details 2021"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "data": {
+                        "title": "Archive Team Folder",
+                        "required": [
+                          "type"
+                        ],
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "description": "The JSON:API resource type. Always \"teamfolders\".",
+                            "enum": [
+                              "teamfolders"
+                            ]
+                          },
+                          "attributes": {
+                            "type": "object",
+                            "properties": {
+                              "status": {
+                                "type": "integer",
+                                "description": "Allowed status value: 43 ? Indicates that the teamfolder is in the archived.",
+                                "example": "43"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "example": {
+                      "data": {
+                        "type": "teamfolders",
+                        "attributes": {
+                          "status": "43"
                         }
                       }
                     }
@@ -2633,10 +2717,10 @@
           "shareToMemberTypeStr": {
             "type": "string"
           },
-          "avatarUrl": {
+          "sharedToEntity": {
             "type": "string"
           },
-          "sharedToEntity": {
+          "avatarUrl": {
             "type": "string"
           }
         }
@@ -3029,10 +3113,10 @@
           "zuid": {
             "type": "string"
           },
-          "avatarUrl": {
+          "assignedToUsername": {
             "type": "string"
           },
-          "assignedToUsername": {
+          "avatarUrl": {
             "type": "string"
           },
           "assignedTo": {
@@ -3169,14 +3253,14 @@
           "videoMetadata": {
             "$ref": "#/components/schemas/VideoMetadata"
           },
+          "created_using_app": {
+            "type": "string"
+          },
           "indexMap": {
             "type": "object",
             "additionalProperties": {
               "type": "string"
             }
-          },
-          "created_using_app": {
-            "type": "string"
           }
         }
       },
@@ -3434,9 +3518,6 @@
           "view_pref": {
             "$ref": "#/components/schemas/ViewPreferenceInfo"
           },
-          "files_view_pref": {
-            "$ref": "#/components/schemas/ViewPreferenceInfo"
-          },
           "libInfo": {
             "$ref": "#/components/schemas/ParentId"
           },
@@ -3620,6 +3701,12 @@
           "saveastemplate": {
             "$ref": "#/components/schemas/Resources"
           },
+          "additionalinfo": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdditionalInfo"
+            }
+          },
           "dlppolicy": {
             "type": "array",
             "items": {
@@ -3671,6 +3758,21 @@
           "libraryId": {
             "type": "string"
           },
+          "downloadUrl": {
+            "type": "string"
+          },
+          "capabilities": {
+            "$ref": "#/components/schemas/Capabilities"
+          },
+          "createdBy": {
+            "type": "string"
+          },
+          "permalink": {
+            "type": "string"
+          },
+          "isEmailInUpload": {
+            "type": "boolean"
+          },
           "iconClass": {
             "type": "string"
           },
@@ -3690,6 +3792,9 @@
           "locked_by_zuid": {
             "type": "string"
           },
+          "creatorAvatarUrl": {
+            "type": "string"
+          },
           "pdfEditorConversionUrl": {
             "type": "string"
           },
@@ -3699,22 +3804,7 @@
           "mdEditorOpenUrl": {
             "type": "string"
           },
-          "creatorAvatarUrl": {
-            "type": "string"
-          },
-          "isEmailInUpload": {
-            "type": "boolean"
-          },
-          "downloadUrl": {
-            "type": "string"
-          },
-          "capabilities": {
-            "$ref": "#/components/schemas/Capabilities"
-          },
-          "createdBy": {
-            "type": "string"
-          },
-          "permalink": {
+          "nonNativeEditorOpenUrl": {
             "type": "string"
           },
           "created_time_in_millisecond": {
@@ -3886,17 +3976,17 @@
           "type": {
             "type": "string"
           },
-          "linkType": {
+          "createdBy": {
             "type": "string"
           },
-          "isExpired": {
-            "type": "boolean"
-          },
-          "createdBy": {
+          "linkType": {
             "type": "string"
           },
           "modifiedBy": {
             "type": "string"
+          },
+          "isExpired": {
+            "type": "boolean"
           }
         }
       },
@@ -4280,14 +4370,14 @@
           "videoMetadata": {
             "$ref": "#/components/schemas/VideoMetadata"
           },
+          "created_using_app": {
+            "type": "string"
+          },
           "indexMap": {
             "type": "object",
             "additionalProperties": {
               "type": "string"
             }
-          },
-          "created_using_app": {
-            "type": "string"
           }
         }
       },
@@ -4437,14 +4527,14 @@
           "videoMetadata": {
             "$ref": "#/components/schemas/VideoMetadata"
           },
+          "created_using_app": {
+            "type": "string"
+          },
           "indexMap": {
             "type": "object",
             "additionalProperties": {
               "type": "string"
             }
-          },
-          "created_using_app": {
-            "type": "string"
           }
         }
       },
@@ -4704,14 +4794,14 @@
           "videoMetadata": {
             "$ref": "#/components/schemas/VideoMetadata"
           },
+          "created_using_app": {
+            "type": "string"
+          },
           "indexMap": {
             "type": "object",
             "additionalProperties": {
               "type": "string"
             }
-          },
-          "created_using_app": {
-            "type": "string"
           }
         }
       },
@@ -4748,6 +4838,9 @@
         "properties": {
           "cursorLink": {
             "$ref": "#/components/schemas/CursorLink"
+          },
+          "versionId": {
+            "$ref": "#/components/schemas/StringBuilder"
           },
           "workflowId": {
             "type": "string"
@@ -5061,6 +5154,9 @@
           },
           "resourceId": {
             "type": "string"
+          },
+          "versionId": {
+            "$ref": "#/components/schemas/StringBuilder"
           },
           "resourceName": {
             "type": "string"
@@ -5391,14 +5487,14 @@
           "videoMetadata": {
             "$ref": "#/components/schemas/VideoMetadata"
           },
+          "created_using_app": {
+            "type": "string"
+          },
           "indexMap": {
             "type": "object",
             "additionalProperties": {
               "type": "string"
             }
-          },
-          "created_using_app": {
-            "type": "string"
           }
         }
       },
@@ -5741,17 +5837,17 @@
           "previewzip": {
             "$ref": "#/components/schemas/PreviewZip"
           },
-          "minorVersion": {
-            "type": "boolean"
-          },
-          "hiddenVersion": {
-            "type": "boolean"
-          },
           "sizeInBytes": {
             "type": "string"
           },
           "capabilities": {
             "$ref": "#/components/schemas/VersionCapability"
+          },
+          "hiddenVersion": {
+            "type": "boolean"
+          },
+          "minorVersion": {
+            "type": "boolean"
           },
           "created_by": {
             "type": "string",
@@ -5920,6 +6016,9 @@
           "isSharedViaWorkflow": {
             "type": "boolean"
           },
+          "permalink": {
+            "type": "string"
+          },
           "isExpired": {
             "type": "boolean"
           },
@@ -5929,9 +6028,6 @@
           },
           "orgInvitedUser": {
             "type": "boolean"
-          },
-          "permalink": {
-            "type": "string"
           },
           "allow_for_suggestion": {
             "type": "boolean"
@@ -6071,14 +6167,14 @@
           "videoMetadata": {
             "$ref": "#/components/schemas/VideoMetadata"
           },
+          "created_using_app": {
+            "type": "string"
+          },
           "indexMap": {
             "type": "object",
             "additionalProperties": {
               "type": "string"
             }
-          },
-          "created_using_app": {
-            "type": "string"
           }
         }
       },
@@ -6299,14 +6395,14 @@
           "videoMetadata": {
             "$ref": "#/components/schemas/VideoMetadata"
           },
+          "created_using_app": {
+            "type": "string"
+          },
           "indexMap": {
             "type": "object",
             "additionalProperties": {
               "type": "string"
             }
-          },
-          "created_using_app": {
-            "type": "string"
           }
         }
       },
@@ -6504,12 +6600,21 @@
           "gridViewSize": {
             "type": "integer",
             "format": "int32"
+          },
+          "groupFolders": {
+            "type": "boolean"
           }
         }
       },
       "AdditionalInfo": {
         "type": "object",
         "properties": {
+          "additionalInfoId": {
+            "type": "string"
+          },
+          "additionalInfoValue": {
+            "type": "string"
+          },
           "metadata_type": {
             "type": "string"
           },
@@ -6784,14 +6889,14 @@
               "$ref": "#/components/schemas/CollectCustomFieldDetails"
             }
           },
+          "capabilities": {
+            "$ref": "#/components/schemas/Capabilities"
+          },
           "avatarUrl": {
             "type": "string"
           },
           "userStatusChangedTime": {
             "type": "string"
-          },
-          "capabilities": {
-            "$ref": "#/components/schemas/Capabilities"
           },
           "task_id": {
             "type": "string"
@@ -7657,14 +7762,14 @@
           "videoMetadata": {
             "$ref": "#/components/schemas/VideoMetadata"
           },
+          "created_using_app": {
+            "type": "string"
+          },
           "indexMap": {
             "type": "object",
             "additionalProperties": {
               "type": "string"
             }
-          },
-          "created_using_app": {
-            "type": "string"
           }
         }
       },
@@ -7766,7 +7871,12 @@
         }
       },
       "StringBuilder": {
-        "type": "object"
+        "type": "object",
+        "properties": {
+          "empty": {
+            "type": "boolean"
+          }
+        }
       },
       "DlpRules": {
         "type": "object",
@@ -7943,6 +8053,9 @@
           },
           "versionNumber": {
             "type": "string"
+          },
+          "versionId": {
+            "$ref": "#/components/schemas/StringBuilder"
           },
           "triggerEventInfo": {
             "type": "string"
@@ -8312,8 +8425,8 @@
           "storage_info": {
             "$ref": "#/components/schemas/StorageInfo"
           },
-          "lastAccessedBy": {
-            "type": "string"
+          "capabilities": {
+            "$ref": "#/components/schemas/Capabilities"
           },
           "created_time": {
             "type": "string"
@@ -8330,8 +8443,8 @@
           "creatorAvatarUrl": {
             "type": "string"
           },
-          "capabilities": {
-            "$ref": "#/components/schemas/Capabilities"
+          "lastAccessedBy": {
+            "type": "string"
           },
           "role_id": {
             "type": "integer",
@@ -8772,10 +8885,10 @@
             "type": "integer",
             "format": "int32"
           },
-          "userAvatarUrl": {
+          "userName": {
             "type": "string"
           },
-          "userName": {
+          "userAvatarUrl": {
             "type": "string"
           },
           "id": {

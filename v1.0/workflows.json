@@ -1,8 +1,8 @@
 {
   "openapi": "3.0.1",
   "info": {
-    "title": "Zoho Work Drive Documentation",
-    "description": "Work Drive API",
+    "title": "Zoho WorkDrive Documentation",
+    "description": "WorkDrive API",
     "license": {
       "name": "Apache 2.0"
     },
@@ -1241,7 +1241,12 @@
         }
       },
       "StringBuilder": {
-        "type": "object"
+        "type": "object",
+        "properties": {
+          "empty": {
+            "type": "boolean"
+          }
+        }
       },
       "WDDeadline": {
         "type": "object",
@@ -1934,10 +1939,10 @@
           "shareToMemberTypeStr": {
             "type": "string"
           },
-          "avatarUrl": {
+          "sharedToEntity": {
             "type": "string"
           },
-          "sharedToEntity": {
+          "avatarUrl": {
             "type": "string"
           }
         }
@@ -2293,10 +2298,10 @@
             "type": "integer",
             "format": "int32"
           },
-          "userAvatarUrl": {
+          "userName": {
             "type": "string"
           },
-          "userName": {
+          "userAvatarUrl": {
             "type": "string"
           },
           "id": {
@@ -2774,13 +2779,13 @@
           "zuid": {
             "type": "string"
           },
-          "avatarUrl": {
-            "type": "string"
-          },
           "assignedToUsername": {
             "type": "string"
           },
           "assignedTo": {
+            "type": "string"
+          },
+          "avatarUrl": {
             "type": "string"
           }
         }
